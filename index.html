@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Custos - Mercado Livre</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background-color: #f5f5f5;
+color: #333;
+margin: 0;
+padding: 20px;
+}
+.container {
+max-width: 480px;
+margin: 0 auto;
+background: #fff;
+padding: 24px;
+border-radius: 8px;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+h1 {
+font-size: 20px;
+text-align: center;
+margin-bottom: 20px;
+color: #2d3277;
+}
+label {
+display: block;
+margin-top: 12px;
+font-weight: bold;
+font-size: 14px;
+}
+input, select, button {
+width: 100%; padding: 10px;
+margin-top: 6px;
+border: 1px solid #ccc;
+border-radius: 4px;
+box-sizing: border-box;
+font-size: 14px;
+}
+button {
+margin-top: 20px;
+background-color: #ffe600;
+color: #333;
+font-weight: bold;
+border: none;
+cursor: pointer;
+}
+button:hover {
+background-color: #f2da00;
+}
+hr {
+margin: 20px 0;
+border: none;
+border-top: 1px solid #ddd;
+}
+.resultado p {
+margin: 6px 0;
+font-size: 15px;
+}
+.lucro {
+font-size: 18px;
+font-weight: bold;
+color: #00a650;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Calculadora de Custos - Mercado Livre</h1>
+<label for="precoVenda">Preço de Venda do Produto (R$)</label> <input type="number" id="precoVenda" step="0.01" min="0" placeholder="0,00">
+<label for="tipoAnuncio">Tipo de Anúncio</label>
+<select id="tipoAnuncio">
+<option value="0.12">Clássico (10% a 14%)</option>
+<option value="0.18">Premium (16% a 20%)</option>
+</select>
+<label for="frete">Frete</label>
+<select id="frete">
+<option value="gratis">Com Frete Grátis</option>
+<option value="sem">Sem Frete Grátis</option>
+</select>
+<label for="custoAquisicao">Custo de Aquisição (R$)</label>
+<input type="number" id="custoAquisicao" step="0.01" min="0" placeholder="0,00">
+<label for="custoFixo">Custo Fixo / Embalagem (R$)</label>
+<input type="number" id="custoFixo" step="0.01" min="0" placeholder="0,00">
+<button type="button" onclick="calcularLucro()">Calcular Lucro</button>
+<hr>
+<div class="resultado">
+<p id="resTarifa">Tarifa do Marketplace: R$ 0,00</p>
+<p id="resFrete">Custo de Frete: R$ 0,00</p>
+<p id="resCustos">Impostos e Custos: R$ 0,00</p>
+<hr>
+<p class="lucro" id="resLucro">Lucro Líquido: R$ 0,00</p>
+</div>
+</div>
+<script>
+function formatarBRL(valor) {
+return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+function calcularLucro() { const precoVenda = parseFloat(document.getElementById('precoVenda').value) || 0;
+const taxaPercentual = parseFloat(document.getElementById('tipoAnuncio').value) || 0.12;
+const freteOpcao = document.getElementById('frete').value;
+const custoAquisicao = parseFloat(document.getElementById('custoAquisicao').value) || 0;
+const custoFixo = parseFloat(document.getElementById('custoFixo').value) || 0;
+const taxaFixaML = precoVenda > 0 && precoVenda < 79 ? 6 : 0;
+const tarifaMarketplace = (precoVenda * taxaPercentual) + taxaFixaML;
+const custoFrete = freteOpcao === 'gratis' && precoVenda >= 79 ? 20 : 0;
+const totalCustos = custoAquisicao + custoFixo;
+const lucroLiquido = precoVenda - tarifaMarketplace - custoFrete - totalCustos;
+document.getElementById('resTarifa').textContent = 'Tarifa do Marketplace: ' +
+formatarBRL(tarifaMarketplace);
+document.getElementById('resFrete').textContent = 'Custo de Frete: ' + formatarBRL(custoFrete);
+document.getElementById('resCustos').textContent = 'Impostos e Custos: ' + formatarBRL(totalCustos);
+document.getElementById('resLucro').textContent = 'Lucro Líquido: ' + formatarBRL(lucroLiquido);
+}
+</script>
+</body>
+</html>
